@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Certificate Maker</title>
+<link rel="icon" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Tajawal:wght@400;700&family=Amiri:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <div class="brand"><img src="assets/favicon.svg" alt=""><b data-ar="صانع الشهادات">Certificate Maker</b></div>
+  <nav>
+    <button data-go="dash" data-ar="لوحة التحكم">Dashboard</button>
+    <button data-go="edit" data-ar="إنشاء شهادة">Create Certificate</button>
+    <button data-go="tpl" data-ar="القوالب">Templates</button>
+    <button data-go="list" data-ar="شهاداتي">My Certificates</button>
+    <button data-go="set" data-ar="الإعدادات">Settings</button>
+  </nav>
+</aside>
+<main>
+<section id="dash">
+  <header><h1 data-ar="لوحة التحكم">Dashboard</h1><button class="primary" id="newBtn" data-ar="+ إنشاء شهادة">+ Create Certificate</button></header>
+  <div class="stats">
+    <div><strong id="sCerts">0</strong><span data-ar="الشهادات المنشأة">Certificates created</span></div>
+    <div><strong id="sPeople">0</strong><span data-ar="المستلمون">Unique recipients</span></div>
+  </div>
+  <h2 data-ar="المشاريع الأخيرة">Recent projects</h2>
+  <div id="recent" class="rows"></div>
+</section>
+
+<section id="edit">
+  <header><h1 data-ar="إنشاء شهادة">Create Certificate</h1></header>
+  <div class="editor">
+    <div class="panel">
+      <label><span data-ar="القالب">Template</span><select id="template"></select></label>
+      <label><span data-ar="عنوان الشهادة">Certificate title</span><input id="title"></label>
+      <label><span data-ar="اسم المؤسسة">Organization name</span><input id="org"></label>
+      <label><span data-ar="اسم المستلم">Recipient name</span><input id="name"></label>
+      <label><span data-ar="وصف الشهادة">Description</span><textarea id="desc" rows="2"></textarea></label>
+      <label><span data-ar="اسم الدورة أو الفعالية">Course or event name</span><input id="course"></label>
+      <div class="two">
+        <label><span data-ar="تاريخ الإصدار">Issue date</span><input id="date" type="date"></label>
+        <label><span data-ar="اسم الموقِّع">Signatory name</span><input id="signer"></label>
+      </div>
+      <label><span data-ar="الشعار">Logo</span><input type="file" accept="image/*" data-img="logo"></label>
+      <label><span data-ar="التوقيع">Signature</span><input type="file" accept="image/*" data-img="sign"></label>
+      <label><span data-ar="الختم">Stamp</span><input type="file" accept="image/*" data-img="stamp"></label>
+      <button id="clearImg" data-ar="إزالة الصور">Remove images</button>
+      <div class="two">
+        <label><span data-ar="اللون الأساسي">Main color</span><input type="color" id="c1"></label>
+        <label><span data-ar="اللون الثانوي">Accent color</span><input type="color" id="c2"></label>
+        <label><span data-ar="الخط">Font</span><select id="font"><option value="Inter">Inter / Tajawal</option><option value="Playfair Display">Playfair / Amiri</option></select></label>
+        <label><span data-ar="الحجم">Paper size</span><select id="size"><option value="a4">A4</option><option value="a5">A5</option></select></label>
+        <label><span data-ar="الاتجاه">Orientation</span><select id="orient"><option value="l" data-ar="أفقي">Landscape</option><option value="p" data-ar="عمودي">Portrait</option></select></label>
+      </div>
+      <h2 data-ar="إنشاء جماعي">Bulk recipients</h2>
+      <label><span data-ar="اسم في كل سطر">One name per line</span><textarea id="bulk" rows="4"></textarea></label>
+      <label><span data-ar="استيراد CSV أو Excel (العمود الأول)">Import CSV or Excel (first column, or a "Name" column)</span><input type="file" id="sheet" accept=".csv,.xlsx,.xls"></label>
+      <div id="people" class="rows"></div>
+    </div>
+    <div class="preview">
+      <canvas id="cv"></canvas>
+      <div class="actions">
+        <button class="primary" id="pdf" data-ar="تنزيل PDF">Download PDF</button>
+        <button id="zip" data-ar="تنزيل الكل ZIP">Download all (ZIP)</button>
+        <button id="save" data-ar="حفظ">Save</button>
+        <button id="print" data-ar="طباعة">Print</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tpl"><header><h1 data-ar="القوالب">Templates</h1></header><div id="gallery"></div></section>
+
+<section id="list">
+  <header><h1 data-ar="شهاداتي">My Certificates</h1><input id="search" type="search" placeholder="Search name / ابحث بالاسم"></header>
+  <div id="records" class="rows"></div>
+</section>
+
+<section id="set">
+  <header><h1 data-ar="الإعدادات">Settings</h1></header>
+  <div class="panel">
+    <label><span data-ar="لغة الواجهة">Interface language</span><select id="lang"><option value="en">English</option><option value="ar">العربية</option></select></label>
+    <button id="export" data-ar="تصدير نسخة احتياطية JSON">Export JSON backup</button>
+    <label><span data-ar="استيراد نسخة احتياطية">Import JSON backup</span><input type="file" id="import" accept=".json"></label>
+    <button id="wipe" class="danger" data-ar="حذف كل البيانات">Delete all data</button>
+  </div>
+</section>
+</main>
+<div id="toast" role="status"></div>
+<dialog id="modal"><img id="modalImg" alt="Certificate preview"><form method="dialog"><button data-ar="إغلاق">Close</button></form></dialog>
+<div id="printArea"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
